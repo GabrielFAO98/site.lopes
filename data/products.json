@@ -2442,7 +2442,8 @@
     "featured": true,
     "images": [
       "/images/produtos/espacador-nivelador-de-piso-cortag-50-pecas.webp",
-      "/images/produtos/espacador-nivelador-de-piso-cortag-detalhe.webp"
+      "/images/produtos/espacador-nivelador-de-piso-cortag-50-pecas-2.webp",
+      "/images/produtos/espacador-nivelador-de-piso-cortag-50-pecas-3.webp"
     ],
     "technicalSpecs": {
       "Material": "Polímero virgem de alta resistência",
@@ -4362,13 +4363,14 @@
     "stockBadge": "Pronta Entrega",
     "featured": false,
     "images": [
-      "/images/produtos/espacador-nivelador-de-piso-cortag-50-pecas.webp",
-      "/images/produtos/espacador-nivelador-de-piso-cortag-detalhe.webp"
+      "/images/produtos/espacador-nivelador-de-piso-cortag-caixa-500-pecas.webp",
+      "/images/produtos/espacador-nivelador-de-piso-cortag-50-pecas-3.webp",
+      "/images/produtos/espacador-nivelador-de-piso-cortag-aplicado-cunha.webp"
     ],
     "technicalSpecs": {
       "Marca": "Cortag",
       "Embalagem": "Caixa com 500 unidades",
-      "Material": "Polipropileno virgem virgem reciclável",
+      "Material": "Polipropileno virgem reciclável",
       "NCM": "39259090",
       "Compatibilidade": "Cunhas niveladoras tradicionais Cortag"
     },
