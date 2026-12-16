@@ -984,8 +984,7 @@
     "images": [
       "/images/produtos/selante-adesivo-pu40-tekbond-387g.webp",
       "/images/produtos/selante-adesivo-pu40-tekbond-387g-2.webp",
-      "/images/produtos/selante-adesivo-pu40-tekbond-387g-3.webp",
-      "/images/produtos/selante-adesivo-pu40-tekbond-387g-4.webp"
+      "/images/produtos/selante-adesivo-pu40-tekbond-387g-3.webp"
     ],
     "technicalSpecs": {
       "Dureza": "Shore A 40",
@@ -1011,14 +1010,14 @@
         "sku": "3630",
         "price": 21,
         "hex": "#ffffff",
-        "image": "/images/produtos/selante-adesivo-pu40-tekbond-387g-2.webp"
+        "image": "/images/produtos/selante-adesivo-pu40-tekbond-387g.webp"
       },
       {
         "name": "Cinza",
         "sku": "100407",
         "price": 21,
         "hex": "#9ca3af",
-        "image": "/images/produtos/selante-adesivo-pu40-tekbond-387g.webp"
+        "image": "/images/produtos/selante-adesivo-pu40-tekbond-387g-2.webp"
       },
       {
         "name": "Preto",
@@ -2990,7 +2989,8 @@
     "stockBadge": "Pronta Entrega",
     "featured": false,
     "images": [
-      "/images/produtos/trincha-atlas-395.webp"
+      "/images/produtos/trincha-atlas-395.webp",
+      "/images/produtos/trincha-atlas-395-2.webp"
     ],
     "technicalSpecs": {
       "Linha": "395 Média",
@@ -4483,8 +4483,7 @@
     "stockBadge": "Pronta Entrega",
     "featured": false,
     "images": [
-      "/images/produtos/thinner-116-maza.webp",
-      "/images/produtos/thinner-solvente-maza.webp"
+      "/images/produtos/thinner-116-maza.webp"
     ],
     "technicalSpecs": {
       "Marca": "Maza",
@@ -4570,8 +4569,7 @@
     "stockBadge": "Pronta Entrega",
     "featured": false,
     "images": [
-      "/images/produtos/thinner-800-maza.webp",
-      "/images/produtos/thinner-solvente-maza.webp"
+      "/images/produtos/thinner-800-maza.webp"
     ],
     "technicalSpecs": {
       "Marca": "Maza",
