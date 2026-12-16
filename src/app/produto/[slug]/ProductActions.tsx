@@ -77,7 +77,7 @@ export function ProductActions({ product }: ProductActionsProps) {
 
   const itemKey = selectedVariation ? `${product.id}-${selectedVariation.sku}` : product.id;
   const isInQuote = items.some((item) => getQuoteItemKey(item) === itemKey);
-  const whatsappUrl = getProductWhatsAppUrl(product, undefined, selectedVariation);
+  const whatsappUrl = getProductWhatsAppUrl(product, undefined, selectedVariation, quantity);
 
   const handleAddToQuote = () => {
     addItem(product, quantity, selectedVariation);

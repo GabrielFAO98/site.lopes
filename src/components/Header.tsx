@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { STORE_CONFIG, GOOGLE_MAPS_URL } from '@/lib/store-config';
+import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 import { DEPARTMENTS } from '@/lib/departments';
 import { useQuote } from './QuoteContext';
 
@@ -128,9 +129,7 @@ export function Header() {
 
           {/* Botão WhatsApp Direto */}
           <a
-            href={`https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsapp}&text=${encodeURIComponent(
-              'Olá, equipe Lopes e Lopes! Gostaria de falar com um atendente.'
-            )}`}
+            href={getGeneralWhatsAppUrl('header')}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 bg-lopes-whatsapp text-white text-sm font-semibold rounded-lg hover:bg-lopes-whatsapp-hover transition-colors shadow-sm"

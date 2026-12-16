@@ -1,7 +1,14 @@
 import { Product, QuoteItem, ProductVariation } from '@/types';
 import { STORE_CONFIG, SITE_URL } from './store-config';
 
-const WHATSAPP_BASE_URL = 'https://api.whatsapp.com/send';
+const WHATSAPP_BASE_URL = 'https://wa.me';
+
+export type WhatsAppGeneralContext =
+  | 'header'
+  | 'floating'
+  | 'footer'
+  | 'banner-orcamento'
+  | 'profissionais';
 
 /**
  * Formata um valor numérico para Moeda Brasileira (R$)
@@ -15,72 +22,198 @@ export function formatCurrency(value: number | null | undefined): string {
 }
 
 /**
- * Gera a URL do WhatsApp para solicitação de orçamento de um produto individual
+ * Formata moeda com espaço comum (evita NBSP \u00A0 que pode falhar em alguns clientes WhatsApp)
  */
-export function getProductWhatsAppUrl(
-  product: Product, 
-  currentUrl?: string,
-  selectedVariation?: ProductVariation
-): string {
-  const priceToUse = (selectedVariation && selectedVariation.price !== undefined && selectedVariation.price !== null) 
-    ? selectedVariation.price 
-    : product.price;
-
-  const priceText = priceToUse !== null ? formatCurrency(priceToUse) : 'Sob Consulta';
-  const urlText = currentUrl || `${SITE_URL}/produto/${product.slug}`;
-  const effectiveSku = selectedVariation ? selectedVariation.sku : product.sku;
-
-  const messageLines = [
-    `Olá, equipe *${STORE_CONFIG.shortName}*! 👋`,
-    `Gostaria de comprar o seguinte produto:\n`,
-    `📦 *Item:* ${product.name}`,
-  ];
-
-  if (selectedVariation) {
-    const varLabel = product.variationType || 'Opção';
-    messageLines.push(`⚙️ *${varLabel}:* ${selectedVariation.name}`);
-  }
-
-  messageLines.push(
-    `🏷️ *Código/SKU:* ${effectiveSku}`,
-    `🏭 *Marca:* ${product.brand}`,
-    `💰 *Preço:* ${priceText} (${product.unit})`,
-    `🔗 *Link:* ${urlText}`,
-    `📍 *Bairro / Cidade (Franca e região):* `
-  );
-
-  return `${WHATSAPP_BASE_URL}?phone=${STORE_CONFIG.whatsapp}&text=${encodeURIComponent(messageLines.join('\n'))}`;
+function formatWhatsAppCurrency(value: number | null | undefined): string {
+  return formatCurrency(value).replace(/\u00A0/g, ' ');
 }
 
 /**
- * Gera a URL do WhatsApp para cotação com múltiplos itens da "Lista de Orçamento"
+ * Remove caracteres que podem quebrar a formatação *negrito* / _itálico_ / ~tachado~ no WhatsApp
  */
-export function getQuoteListWhatsAppUrl(items: QuoteItem[], customerBairro?: string): string {
+function sanitizeWhatsAppText(text: string): string {
+  return text
+    .replace(/[*_~`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Formata quantidade numérica no padrão brasileiro (ex: 1,5 ou 10)
+ */
+function formatQuantity(qty: number): string {
+  return String(qty).replace('.', ',');
+}
+
+/**
+ * Monta URL oficial do WhatsApp (wa.me) com mensagem devidamente codificada
+ */
+export function buildWhatsAppUrl(message: string): string {
+  const cleanMessage = message.trim();
+  return `${WHATSAPP_BASE_URL}/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(cleanMessage)}`;
+}
+
+const GENERAL_MESSAGES: Record<WhatsAppGeneralContext, string> = {
+  header: [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Vim pelo site e gostaria de falar com um vendedor.',
+  ].join('\n'),
+  floating: [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Vim pelo site e gostaria de tirar uma dúvida sobre materiais para minha obra.',
+  ].join('\n'),
+  footer: [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Vim pelo site e gostaria de solicitar um atendimento.',
+  ].join('\n'),
+  'banner-orcamento': [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Vim pelo site e gostaria de enviar minha lista de materiais para orçamento.',
+  ].join('\n'),
+  profissionais: [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Sou profissional da construção civil e gostaria de enviar minha lista de materiais para orçamento.',
+  ].join('\n'),
+};
+
+/**
+ * Gera URL padronizada do WhatsApp para botões gerais de atendimento da loja
+ */
+export function getGeneralWhatsAppUrl(context: WhatsAppGeneralContext): string {
+  return buildWhatsAppUrl(GENERAL_MESSAGES[context]);
+}
+
+/**
+ * Gera a URL do WhatsApp para solicitação de orçamento/compra de um produto individual
+ */
+export function getProductWhatsAppUrl(
+  product: Product,
+  currentUrl?: string,
+  selectedVariation?: ProductVariation,
+  quantity?: number
+): string {
+  const priceToUse =
+    selectedVariation &&
+    selectedVariation.price !== undefined &&
+    selectedVariation.price !== null
+      ? selectedVariation.price
+      : product.price;
+
+  const priceText =
+    priceToUse !== null ? formatWhatsAppCurrency(priceToUse) : 'Sob consulta';
+  const urlText = currentUrl || `${SITE_URL}/produto/${product.slug}`;
+  const effectiveSku = sanitizeWhatsAppText(
+    selectedVariation ? selectedVariation.sku : product.sku
+  );
+  const effectiveUnit = sanitizeWhatsAppText(product.unit);
+  const productName = sanitizeWhatsAppText(product.name);
+  const brandName = sanitizeWhatsAppText(product.brand);
+
+  const messageLines = [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Gostaria de solicitar um orçamento pelo site:',
+    '',
+    `*Produto:* ${productName}`,
+  ];
+
+  if (selectedVariation) {
+    const varLabel = sanitizeWhatsAppText(product.variationType || 'Opção');
+    const varName = sanitizeWhatsAppText(selectedVariation.name);
+    messageLines.push(`*${varLabel}:* ${varName}`);
+  }
+
+  if (quantity && quantity > 0) {
+    messageLines.push(`*Quantidade:* ${formatQuantity(quantity)} (${effectiveUnit})`);
+  }
+
+  messageLines.push(
+    `*Código (SKU):* ${effectiveSku}`,
+    `*Marca:* ${brandName}`,
+    `*Valor unitário:* ${priceText} (${effectiveUnit})`
+  );
+
+  if (quantity && quantity > 1 && priceToUse !== null) {
+    messageLines.push(
+      `*Subtotal estimado:* ${formatWhatsAppCurrency(priceToUse * quantity)}`
+    );
+  }
+
+  messageLines.push(
+    `*Link:* ${urlText}`,
+    '',
+    '*Retirada na loja ou bairro/cidade (Franca e região):*'
+  );
+
+  return buildWhatsAppUrl(messageLines.join('\n'));
+}
+
+/**
+ * Gera a URL do WhatsApp para orçamento com múltiplos itens da "Lista de Orçamento"
+ */
+export function getQuoteListWhatsAppUrl(
+  items: QuoteItem[],
+  customerBairro?: string
+): string {
   if (items.length === 0) return '';
+
+  let totalEstimado = 0;
 
   const itemsList = items
     .map((item, index) => {
-      const itemPrice = (item.selectedVariation && item.selectedVariation.price !== undefined && item.selectedVariation.price !== null)
-        ? item.selectedVariation.price
-        : item.product.price;
-      const priceText = itemPrice ? formatCurrency(itemPrice * item.quantity) : 'A calcular';
-      const effectiveSku = item.selectedVariation ? item.selectedVariation.sku : item.product.sku;
-      const varSuffix = item.selectedVariation ? ` (${item.selectedVariation.name})` : '';
+      const itemPrice =
+        item.selectedVariation &&
+        item.selectedVariation.price !== undefined &&
+        item.selectedVariation.price !== null
+          ? item.selectedVariation.price
+          : item.product.price;
 
-      return `${index + 1}. *${item.product.name}${varSuffix}*\n   - Qtd: ${item.quantity} ${item.product.unit} | SKU: ${effectiveSku} | Subtotal: ${priceText}`;
+      if (itemPrice !== null) {
+        totalEstimado += itemPrice * item.quantity;
+      }
+
+      const priceText =
+        itemPrice !== null
+          ? formatWhatsAppCurrency(itemPrice * item.quantity)
+          : 'Sob consulta';
+      const effectiveSku = sanitizeWhatsAppText(
+        item.selectedVariation ? item.selectedVariation.sku : item.product.sku
+      );
+      const effectiveUnit = sanitizeWhatsAppText(item.product.unit);
+      const productName = sanitizeWhatsAppText(item.product.name);
+      const varSuffix = item.selectedVariation
+        ? ` - ${sanitizeWhatsAppText(item.selectedVariation.name)}`
+        : '';
+
+      return [
+        `${index + 1}. *${productName}${varSuffix}*`,
+        `- Quantidade: ${formatQuantity(item.quantity)} (${effectiveUnit})`,
+        `- Código (SKU): ${effectiveSku}`,
+        `- Subtotal estimado: ${priceText}`,
+      ].join('\n');
     })
     .join('\n\n');
 
-  const message = [
-    `Olá, equipe *${STORE_CONFIG.shortName}*! 👋`,
-    `Gostaria de solicitar uma cotação para a seguinte *Lista de Materiais de Obra*:\n`,
+  const cleanBairro = customerBairro ? sanitizeWhatsAppText(customerBairro) : '';
+
+  const messageLines = [
+    `Olá, equipe ${STORE_CONFIG.shortName}!`,
+    'Gostaria de solicitar um orçamento para minha *Lista de Orçamento* montada pelo site:',
+    '',
     itemsList,
     '',
-    customerBairro
-      ? `📍 *Local de entrega:* ${customerBairro}`
-      : `📍 Gostaria de saber o valor total e o prazo de entrega/retirada em Franca e região.`,
-    `\nFico no aguardo do retorno! Obrigado(a).`,
-  ].join('\n');
+  ];
 
-  return `${WHATSAPP_BASE_URL}?phone=${STORE_CONFIG.whatsapp}&text=${encodeURIComponent(message)}`;
+  if (totalEstimado > 0) {
+    messageLines.push(`*Total estimado:* ${formatWhatsAppCurrency(totalEstimado)}`);
+  }
+
+  messageLines.push(
+    cleanBairro
+      ? `*Local de entrega:* ${cleanBairro}`
+      : '*Retirada na loja ou entrega:* Franca e região',
+    '',
+    'Aguardo o retorno com a confirmação dos valores e prazo. Obrigado!'
+  );
+
+  return buildWhatsAppUrl(messageLines.join('\n'));
 }

@@ -2,11 +2,10 @@
 
 import React from 'react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { STORE_CONFIG } from '@/lib/store-config';
+import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 
 export function WhatsAppFloatingButton() {
-  const message = 'Olá, equipe Lopes e Lopes! Gostaria de tirar uma dúvida sobre materiais para minha obra.';
-  const url = `https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsapp}&text=${encodeURIComponent(message)}`;
+  const url = getGeneralWhatsAppUrl('floating');
 
   return (
     <aside aria-label="Atendimento via WhatsApp" className="fixed bottom-5 right-5 z-40 group">

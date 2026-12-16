@@ -17,7 +17,7 @@ import { ProductCarousel } from '@/components/ProductCarousel';
 import { HomeBannerSlider } from '@/components/HomeBannerSlider';
 import { BrandsSection } from '@/components/BrandsSection';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
-import { STORE_CONFIG } from '@/lib/store-config';
+import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 
 // Revalidação periódica (ISR): atualiza a cada 60s com novos produtos do Supabase
 export const revalidate = 60;
@@ -188,15 +188,13 @@ export default async function HomePage() {
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
-                href={`https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsapp}&text=${encodeURIComponent(
-                  'Olá, equipe Lopes e Lopes! Sou profissional da construção civil e gostaria de enviar minha lista de materiais para cotação.'
-                )}`}
+                href={getGeneralWhatsAppUrl('profissionais')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-lopes-whatsapp hover:bg-lopes-whatsapp-hover text-white font-bold text-sm rounded-lg flex items-center gap-2 shadow-md transition-all"
               >
                 <WhatsAppIcon className="w-5 h-5 fill-white" />
-                <span>Cotar Lista de Obra no WhatsApp</span>
+                <span>Enviar Lista de Orçamento no WhatsApp</span>
               </a>
             </div>
           </div>

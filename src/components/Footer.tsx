@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { STORE_CONFIG, GOOGLE_MAPS_URL, SERVICE_AREA_TEXT } from '@/lib/store-config';
+import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 import { DEPARTMENTS } from '@/lib/departments';
 
 export function Footer() {
@@ -120,7 +121,7 @@ export function Footer() {
             <div className="flex items-center gap-2.5">
               <WhatsAppIcon className="w-4 h-4 text-lopes-whatsapp shrink-0" />
               <a
-                href={`https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsapp}`}
+                href={getGeneralWhatsAppUrl('footer')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-white font-medium text-lopes-whatsapp"

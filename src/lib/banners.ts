@@ -10,7 +10,7 @@
  *   Ex.: 'Cimento Itaú *50kg*'
  */
 
-import { STORE_CONFIG } from '@/lib/store-config';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export type TemaBanner = 'azul' | 'laranja' | 'escuro';
 
@@ -71,7 +71,7 @@ export type BannerConfig = BannerImagem | BannerProduto | BannerInstitucional | 
 /** Link final do banner (banners de WhatsApp montam o link com o número da loja). */
 export function getBannerLink(banner: BannerConfig): string {
   if (banner.tipo === 'whatsapp') {
-    return `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(banner.mensagem)}`;
+    return buildWhatsAppUrl(banner.mensagem);
   }
   return banner.link;
 }
@@ -131,7 +131,7 @@ export const HOME_BANNERS: BannerConfig[] = [
     titulo: 'Mande sua lista no *WhatsApp*',
     subtitulo: 'A gente monta o orçamento e entrega na sua obra.',
     cta: 'Chamar no WhatsApp',
-    mensagem: 'Olá, equipe Lopes e Lopes! Gostaria de enviar minha lista de materiais para orçamento.',
+    mensagem: 'Olá, equipe Lopes e Lopes!\nVim pelo site e gostaria de enviar minha lista de materiais para orçamento.',
     alt: 'Mande sua lista de materiais no WhatsApp da Lopes e Lopes',
   },
   {
@@ -207,7 +207,7 @@ export const BANNERS_EXEMPLO: BannerConfig[] = [
     titulo: 'Mande sua lista no *WhatsApp*',
     subtitulo: 'A gente monta o orçamento e entrega na sua obra.',
     cta: 'Chamar no WhatsApp',
-    mensagem: 'Olá, equipe Lopes e Lopes! Gostaria de enviar minha lista de materiais para orçamento.',
+    mensagem: 'Olá, equipe Lopes e Lopes!\nVim pelo site e gostaria de enviar minha lista de materiais para orçamento.',
     alt: 'Mande sua lista de materiais no WhatsApp da Lopes e Lopes',
   },
   {
