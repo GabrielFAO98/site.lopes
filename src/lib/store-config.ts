@@ -15,7 +15,7 @@ export const STORE_CONFIG: StoreInfo = {
   cnpj: '07.656.731/0001-39',
   ie: '310.400.671.116',
   openingHours: {
-    weekdays: 'Segunda a Sexta: 7h às 18h',
+    weekdays: 'Segunda a Sexta: 7h às 17h30',
     saturday: 'Sábado: 7h às 12h',
   },
   instagram: 'https://www.instagram.com/lopeselopes_mc/',

@@ -6,6 +6,22 @@ import { searchProductsSmart } from './search';
 
 const localProducts: Product[] = productsData as unknown as Product[];
 
+const PRODUCTS_CACHE_TTL_MS = 60_000;
+const SUPABASE_COOLDOWN_MS = 60_000;
+
+let cachedProducts: Product[] | null = null;
+let cachedProductsAt = 0;
+let supabaseCooldownUntil = 0;
+let inFlightProductsPromise: Promise<Product[]> | null = null;
+
+function isSupabaseAvailableNow(): boolean {
+  return Boolean(isSupabaseConfigured && supabase && Date.now() >= supabaseCooldownUntil);
+}
+
+function markSupabaseUnavailable() {
+  supabaseCooldownUntil = Date.now() + SUPABASE_COOLDOWN_MS;
+}
+
 /**
  * Converte um registro do Supabase para o formato tipado Product
  */
@@ -41,29 +57,59 @@ function mapRowToProduct(row: any): Product {
 
 /**
  * Retorna todos os produtos ativos (do Supabase ou fallback local)
+ * Com cache em memória (60s), deduplicação de requisições concorrentes
+ * e cooldown em caso de indisponibilidade do Supabase.
  */
 export async function getAllProducts(): Promise<Product[]> {
-  if (isSupabaseConfigured && supabase) {
+  if (cachedProducts && Date.now() - cachedProductsAt < PRODUCTS_CACHE_TTL_MS) {
+    return cachedProducts;
+  }
+
+  if (!isSupabaseAvailableNow() || !supabase) {
+    return localProducts;
+  }
+
+  if (inFlightProductsPromise) {
+    return inFlightProductsPromise;
+  }
+
+  inFlightProductsPromise = (async () => {
     try {
       const { data, error } = await supabase
         .from('produtos')
         .select('*')
         .order('name');
       if (!error && data && data.length > 0) {
-        return data.map(mapRowToProduct);
+        const mapped = data.map(mapRowToProduct);
+        cachedProducts = mapped;
+        cachedProductsAt = Date.now();
+        return mapped;
+      }
+      if (error) {
+        console.warn('Erro ao consultar Supabase, utilizando dados locais:', error.message);
+        markSupabaseUnavailable();
       }
     } catch (e) {
       console.warn('Erro ao consultar Supabase, utilizando dados locais:', e);
+      markSupabaseUnavailable();
     }
-  }
-  return localProducts;
+    return localProducts;
+  })().finally(() => {
+    inFlightProductsPromise = null;
+  });
+
+  return inFlightProductsPromise;
 }
 
 /**
  * Busca um produto pelo seu slug amigável
  */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  if (isSupabaseConfigured && supabase) {
+  if (cachedProducts && Date.now() - cachedProductsAt < PRODUCTS_CACHE_TTL_MS) {
+    return cachedProducts.find((p) => p.slug === slug) || null;
+  }
+
+  if (isSupabaseAvailableNow() && supabase) {
     try {
       const { data, error } = await supabase
         .from('produtos')
@@ -73,8 +119,12 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
       if (!error && data) {
         return mapRowToProduct(data);
       }
+      if (error && error.code !== 'PGRST116') {
+        markSupabaseUnavailable();
+      }
     } catch (e) {
       console.warn('Erro ao buscar produto por slug no Supabase:', e);
+      markSupabaseUnavailable();
     }
   }
   const product = localProducts.find((p) => p.slug === slug);
@@ -85,7 +135,11 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
  * Busca um produto pelo código SKU
  */
 export async function getProductBySku(sku: string): Promise<Product | null> {
-  if (isSupabaseConfigured && supabase) {
+  if (cachedProducts && Date.now() - cachedProductsAt < PRODUCTS_CACHE_TTL_MS) {
+    return cachedProducts.find((p) => p.sku === sku) || null;
+  }
+
+  if (isSupabaseAvailableNow() && supabase) {
     try {
       const { data, error } = await supabase
         .from('produtos')
@@ -95,8 +149,12 @@ export async function getProductBySku(sku: string): Promise<Product | null> {
       if (!error && data) {
         return mapRowToProduct(data);
       }
+      if (error && error.code !== 'PGRST116') {
+        markSupabaseUnavailable();
+      }
     } catch (e) {
       console.warn('Erro ao buscar produto por SKU no Supabase:', e);
+      markSupabaseUnavailable();
     }
   }
   const product = localProducts.find((p) => p.sku === sku);

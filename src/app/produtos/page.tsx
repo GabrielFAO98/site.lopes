@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { X, ArrowUpDown, CircleDollarSign } from 'lucide-react';
@@ -38,17 +38,18 @@ export default async function ProdutosPage({ searchParams }: ProdutosPageProps) 
   const minPriceNum = currentMinPrice ? parseFloat(currentMinPrice) : undefined;
   const maxPriceNum = currentMaxPrice ? parseFloat(currentMaxPrice) : undefined;
 
-  const products = await searchProducts({
-    query: currentQuery,
-    departmentId: currentDepartment,
-    brand: currentBrand,
-    sortBy: currentSort,
-    minPrice: minPriceNum,
-    maxPrice: maxPriceNum,
-  });
-
-  const departments = await getDepartmentsWithCount();
-  const brands = await getAllBrands();
+  const [products, departments, brands] = await Promise.all([
+    searchProducts({
+      query: currentQuery,
+      departmentId: currentDepartment,
+      brand: currentBrand,
+      sortBy: currentSort,
+      minPrice: minPriceNum,
+      maxPrice: maxPriceNum,
+    }),
+    getDepartmentsWithCount(),
+    getAllBrands(),
+  ]);
 
   const selectedDepartmentName =
     departments.find((d) => d.id === currentDepartment)?.name || 'Todos os Departamentos';
@@ -194,10 +195,12 @@ export default async function ProdutosPage({ searchParams }: ProdutosPageProps) 
         {/* Lista de Resultados com Barra de Ordenação no Topo */}
         <section className="lg:col-span-3 space-y-4 sm:space-y-6">
           {/* Barra Superior de Ordenação */}
-          <ProductSortBar
-            currentSort={currentSort}
-            totalProducts={products.length}
-          />
+          <Suspense fallback={<div className="h-14 bg-white rounded-xl border border-slate-200" />}>
+            <ProductSortBar
+              currentSort={currentSort}
+              totalProducts={products.length}
+            />
+          </Suspense>
 
           {products.length === 0 ? (
             <div className="bg-white rounded-xl border border-slate-200 p-12 text-center space-y-4">

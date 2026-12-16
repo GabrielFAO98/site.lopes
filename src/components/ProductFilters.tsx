@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -42,6 +42,11 @@ export function ProductFilters({
   // Estados dos inputs de preço manual
   const [minInput, setMinInput] = useState(currentMinPrice);
   const [maxInput, setMaxInput] = useState(currentMaxPrice);
+
+  useEffect(() => {
+    setMinInput(currentMinPrice);
+    setMaxInput(currentMaxPrice);
+  }, [currentMinPrice, currentMaxPrice]);
 
   const hasPriceFilter = Boolean(currentMinPrice || currentMaxPrice);
   const hasSortFilter = currentSort && currentSort !== 'featured';

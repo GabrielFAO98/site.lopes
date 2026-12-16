@@ -34,9 +34,11 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default async function HomePage() {
-  const featuredProducts = await getFeaturedProducts();
-  const newProducts = await getNewProducts(20);
-  const departments = await getDepartmentsWithCount();
+  const [featuredProducts, newProducts, departments] = await Promise.all([
+    getFeaturedProducts(),
+    getNewProducts(20),
+    getDepartmentsWithCount(),
+  ]);
 
   // 20 produtos para a seção Mais Vendidos
   const topSellers = featuredProducts.slice(0, 20);

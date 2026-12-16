@@ -136,7 +136,7 @@ export function QuoteDrawer() {
               <ClipboardList className="w-5 h-5 text-lopes-orange-400 shrink-0" />
               <div>
                 <h3 className="font-bold text-sm uppercase tracking-wider text-white">
-                  Lista de Cotação de Obra
+                  Lista de Orçamento
                 </h3>
                 <div className="w-10 h-0.5 bg-lopes-orange rounded-full mt-1 mb-1" />
                 <p className="text-xs text-slate-200">

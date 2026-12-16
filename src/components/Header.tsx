@@ -61,7 +61,7 @@ export function Header() {
           <div className="flex items-center gap-4 text-slate-300">
             <div className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span>Seg a Sex: 7h às 18h | Sáb: 7h às 12h</span>
+              <span>Seg a Sex: 7h às 17h30 | Sáb: 7h às 12h</span>
             </div>
             <a 
               href={STORE_CONFIG.instagram} 
@@ -139,7 +139,7 @@ export function Header() {
             <span>Falar no WhatsApp</span>
           </a>
 
-          {/* Botão da Lista de Cotação de Obra */}
+          {/* Botão da Lista de Orçamento */}
           <button
             onClick={openDrawer}
             className="relative flex items-center gap-2 px-3.5 py-2.5 bg-lopes-blue text-white text-sm font-semibold rounded-lg hover:bg-lopes-blue-700 transition-colors shadow-sm"
