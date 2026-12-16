@@ -12,7 +12,7 @@ import {
   Instagram
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { STORE_CONFIG, GOOGLE_MAPS_URL } from '@/lib/store-config';
+import { STORE_CONFIG, GOOGLE_MAPS_URL, SERVICE_AREA_TEXT } from '@/lib/store-config';
 import { DEPARTMENTS } from '@/lib/departments';
 
 export function Footer() {
@@ -34,9 +34,9 @@ export function Footer() {
           <p className="text-sm text-slate-400 leading-relaxed">
             Sua loja completa de materiais para construção em Franca - SP. Do alicerce ao acabamento, oferecemos pronta entrega, preço justo e negociação direta no WhatsApp para sua obra.
           </p>
-          <div className="flex items-center gap-2 text-xs text-lopes-orange-400 font-medium">
-            <Truck className="w-4 h-4" />
-            <span>Entregas rápidas para toda a cidade de Franca</span>
+          <div className="flex items-start gap-2 text-xs text-lopes-orange-400 font-medium">
+            <Truck className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>Entregamos apenas em {SERVICE_AREA_TEXT}</span>
           </div>
         </div>
 

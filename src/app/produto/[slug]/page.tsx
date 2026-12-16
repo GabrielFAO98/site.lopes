@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { getProductBySlug, getRelatedProducts, getAllProducts } from '@/lib/db';
 import { formatCurrency } from '@/lib/whatsapp';
-import { STORE_CONFIG, GOOGLE_MAPS_URL, SITE_URL } from '@/lib/store-config';
+import { STORE_CONFIG, GOOGLE_MAPS_URL, SITE_URL, SERVICE_AREA_CITIES, SERVICE_AREA_TEXT } from '@/lib/store-config';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductGallery } from '@/components/ProductGallery';
 import { ProductShareButton } from '@/components/ProductShareButton';
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   return {
     title: product.name,
-    description: `Compre ${product.name} (${product.brand}) ${priceText} na Lopes e Lopes Materiais para Construção em Franca-SP. Pronta entrega e atendimento no WhatsApp!`,
+    description: `Compre ${product.name} (${product.brand}) ${priceText} na Lopes e Lopes. Retirada na loja ou entrega apenas em ${SERVICE_AREA_TEXT}. Orçamento no WhatsApp!`,
     alternates: {
       canonical: `/produto/${product.slug}`,
     },
@@ -97,6 +97,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       price: product.price ?? 0,
       priceCurrency: 'BRL',
       availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availableDeliveryMethod: [
+        'http://purl.org/goodrelations/v1#DeliveryModeOwnFleet',
+        'http://purl.org/goodrelations/v1#DeliveryModePickUp',
+      ],
+      areaServed: SERVICE_AREA_CITIES.map((city) => ({
+        '@type': 'City',
+        name: city,
+      })),
       seller: {
         '@type': 'HardwareStore',
         name: STORE_CONFIG.name,
@@ -198,8 +206,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="flex items-start gap-2.5">
                   <Truck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-slate-800">Entrega Rápida em Franca</strong>
-                    <span className="text-slate-500">Consulte condições para seu bairro no WhatsApp</span>
+                    <strong className="block text-slate-800">Entrega em Franca e Região</strong>
+                    <span className="text-slate-500">
+                      Entregamos apenas em {SERVICE_AREA_TEXT}
+                    </span>
                   </div>
                 </div>
               </div>

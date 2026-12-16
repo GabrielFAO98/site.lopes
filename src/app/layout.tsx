@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import { STORE_CONFIG, SITE_URL } from '@/lib/store-config';
+import { STORE_CONFIG, SITE_URL, SERVICE_AREA_CITIES, SERVICE_AREA_TEXT } from '@/lib/store-config';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { QuoteProvider } from '@/components/QuoteContext';
@@ -25,10 +25,14 @@ export const metadata: Metadata = {
     template: `%s | ${STORE_CONFIG.shortName} Franca - SP`,
   },
   description:
-    'Catálogo online e vitrine de materiais para construção em Franca-SP. Hidráulica, elétrica, tintas, ferramentas, cimento e acabamento com pronta entrega e cotação rápida no WhatsApp.',
+    `Catálogo online de materiais para construção da Lopes e Lopes. Retirada na loja ou entrega apenas em ${SERVICE_AREA_TEXT}, com orçamento rápido no WhatsApp.`,
   keywords: [
-    'materiais de construção franca sp',
-    'hidraulica franca sp',
+    'materiais de construção franca',
+    'materiais de construção cristais paulista',
+    'materiais de construção patrocínio paulista',
+    'materiais de construção restinga',
+    'materiais de construção claraval',
+    'hidraulica franca',
     'eletrica franca',
     'cimento pronta entrega franca',
     'tubos amanco franca',
@@ -45,7 +49,7 @@ export const metadata: Metadata = {
     siteName: STORE_CONFIG.name,
     title: `${STORE_CONFIG.name} | Materiais para Construção em Franca - SP`,
     description:
-      'Catálogo online de materiais de construção em Franca-SP. Solicite orçamentos rápidos pelo WhatsApp com pronta entrega garantida.',
+      `Catálogo online de materiais de construção. Retirada na loja ou entrega apenas em ${SERVICE_AREA_TEXT}. Orçamentos rápidos pelo WhatsApp.`,
     images: [
       {
         url: '/images/logo.png',
@@ -100,6 +104,10 @@ export default function RootLayout({
       latitude: -20.5386,
       longitude: -47.4009,
     },
+    areaServed: SERVICE_AREA_CITIES.map((city) => ({
+      '@type': 'City',
+      name: city,
+    })),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',

@@ -1,5 +1,5 @@
 import { Product, QuoteItem, ProductVariation } from '@/types';
-import { STORE_CONFIG } from './store-config';
+import { STORE_CONFIG, SITE_URL } from './store-config';
 
 const WHATSAPP_BASE_URL = 'https://api.whatsapp.com/send';
 
@@ -27,7 +27,7 @@ export function getProductWhatsAppUrl(
     : product.price;
 
   const priceText = priceToUse !== null ? formatCurrency(priceToUse) : 'Sob Consulta';
-  const urlText = currentUrl || `${process.env.NEXT_PUBLIC_SITE_URL || 'https://site-lopes.vercel.app'}/produto/${product.slug}`;
+  const urlText = currentUrl || `${SITE_URL}/produto/${product.slug}`;
   const effectiveSku = selectedVariation ? selectedVariation.sku : product.sku;
 
   const messageLines = [
@@ -45,7 +45,8 @@ export function getProductWhatsAppUrl(
     `🏷️ *Código/SKU:* ${effectiveSku}`,
     `🏭 *Marca:* ${product.brand}`,
     `💰 *Preço:* ${priceText} (${product.unit})`,
-    `🔗 *Link:* ${urlText}`
+    `🔗 *Link:* ${urlText}`,
+    `📍 *Bairro / Cidade (Franca e região):* `
   );
 
   return `${WHATSAPP_BASE_URL}?phone=${STORE_CONFIG.whatsapp}&text=${encodeURIComponent(messageLines.join('\n'))}`;
@@ -77,7 +78,7 @@ export function getQuoteListWhatsAppUrl(items: QuoteItem[], customerBairro?: str
     '',
     customerBairro
       ? `📍 *Local de entrega:* ${customerBairro}`
-      : `📍 Gostaria de saber o valor total e o prazo de entrega/retirada em Franca - SP.`,
+      : `📍 Gostaria de saber o valor total e o prazo de entrega/retirada em Franca e região.`,
     `\nFico no aguardo do retorno! Obrigado(a).`,
   ].join('\n');
 

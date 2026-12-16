@@ -26,6 +26,17 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://lopeselopesmc.com.br'
 ).replace(/\/+$/, '');
 
+export const SERVICE_AREA_CITIES = [
+  'Franca',
+  'Cristais Paulista',
+  'Patrocínio Paulista',
+  'Restinga',
+  'Claraval',
+] as const;
+
+export const SERVICE_AREA_TEXT =
+  'Franca e região (Cristais Paulista, Patrocínio Paulista, Restinga e Claraval)';
+
 export const STORE_FULL_ADDRESS = `${STORE_CONFIG.address} ${STORE_CONFIG.neighborhood} - ${STORE_CONFIG.city} - ${STORE_CONFIG.state} CEP: ${STORE_CONFIG.cep}`;
 
 // Gera o link do Google Maps para a loja

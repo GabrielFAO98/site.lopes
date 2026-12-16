@@ -6,14 +6,14 @@ import { searchProducts, getAllBrands, getDepartmentsWithCount } from '@/lib/db'
 import { ProductCard } from '@/components/ProductCard';
 import { ProductFilters } from '@/components/ProductFilters';
 import { ProductSortBar } from '@/components/ProductSortBar';
-import { STORE_CONFIG } from '@/lib/store-config';
+import { STORE_CONFIG, SERVICE_AREA_TEXT } from '@/lib/store-config';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Catálogo de Materiais de Construção em Franca - SP',
+  title: 'Catálogo de Materiais de Construção em Franca e Região',
   description:
-    'Consulte tubos, conexões, cimentos, argamassas, fios elétricos, disjuntores, tintas e ferramentas com pronta entrega em Franca na Lopes e Lopes.',
+    `Consulte tubos, conexões, cimentos, argamassas, fios elétricos, tintas e ferramentas na Lopes e Lopes. Retirada na loja ou entrega apenas em ${SERVICE_AREA_TEXT}.`,
   alternates: {
     canonical: '/produtos',
   },
