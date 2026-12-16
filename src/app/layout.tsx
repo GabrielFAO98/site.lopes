@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import { STORE_CONFIG, STORE_FULL_ADDRESS } from '@/lib/store-config';
+import { STORE_CONFIG, SITE_URL } from '@/lib/store-config';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { QuoteProvider } from '@/components/QuoteContext';
@@ -16,7 +16,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: `${STORE_CONFIG.name} | Materiais para Construção em Franca - SP`,
     template: `%s | ${STORE_CONFIG.shortName} Franca - SP`,
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: SITE_URL,
     siteName: STORE_CONFIG.name,
     title: `${STORE_CONFIG.name} | Materiais para Construção em Franca - SP`,
     description:
@@ -79,7 +82,9 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'HardwareStore',
     name: STORE_CONFIG.name,
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/images/logo.png`,
+    url: SITE_URL,
+    image: `${SITE_URL}/images/logo.png`,
+    sameAs: STORE_CONFIG.instagram ? [STORE_CONFIG.instagram] : [],
     telephone: STORE_CONFIG.phone,
     email: STORE_CONFIG.email,
     address: {

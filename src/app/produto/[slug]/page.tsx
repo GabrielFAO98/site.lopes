@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { getProductBySlug, getRelatedProducts, getAllProducts } from '@/lib/db';
 import { formatCurrency } from '@/lib/whatsapp';
-import { STORE_CONFIG, GOOGLE_MAPS_URL } from '@/lib/store-config';
+import { STORE_CONFIG, GOOGLE_MAPS_URL, SITE_URL } from '@/lib/store-config';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductGallery } from '@/components/ProductGallery';
 import { ProductShareButton } from '@/components/ProductShareButton';
@@ -57,13 +57,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const priceText = product.price ? `por ${formatCurrency(product.price)}` : 'sob consulta';
 
   return {
-    title: `${product.name} | Lopes e Lopes Franca - SP`,
+    title: product.name,
     description: `Compre ${product.name} (${product.brand}) ${priceText} na Lopes e Lopes Materiais para Construção em Franca-SP. Pronta entrega e atendimento no WhatsApp!`,
+    alternates: {
+      canonical: `/produto/${product.slug}`,
+    },
     openGraph: {
       title: `${product.name} - Pronta Entrega em Franca`,
       description: `Código: ${product.sku} | ${product.brand} | ${product.description.slice(0, 140)}...`,
       images: product.images.length > 0 ? [{ url: product.images[0] }] : ['/images/logo.png'],
-      url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/produto/${product.slug}`,
+      url: `${SITE_URL}/produto/${product.slug}`,
     },
   };
 }
@@ -81,7 +84,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    image: product.images,
+    image: product.images.map((img) => (img.startsWith('http') ? img : `${SITE_URL}${img}`)),
     description: product.description,
     sku: product.sku,
     brand: {
@@ -90,6 +93,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     },
     offers: {
       '@type': 'Offer',
+      url: `${SITE_URL}/produto/${product.slug}`,
       price: product.price ?? 0,
       priceCurrency: 'BRL',
       availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',

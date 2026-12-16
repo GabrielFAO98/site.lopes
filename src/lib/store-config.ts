@@ -22,6 +22,10 @@ export const STORE_CONFIG: StoreInfo = {
   instagramDisplay: '@lopeselopes_mc',
 };
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://lopeselopesmc.com.br'
+).replace(/\/+$/, '');
+
 export const STORE_FULL_ADDRESS = `${STORE_CONFIG.address} ${STORE_CONFIG.neighborhood} - ${STORE_CONFIG.city} - ${STORE_CONFIG.state} CEP: ${STORE_CONFIG.cep}`;
 
 // Gera o link do Google Maps para a loja

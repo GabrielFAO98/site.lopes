@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: 'Catálogo de Materiais de Construção em Franca - SP',
   description:
     'Consulte tubos, conexões, cimentos, argamassas, fios elétricos, disjuntores, tintas e ferramentas com pronta entrega em Franca na Lopes e Lopes.',
+  alternates: {
+    canonical: '/produtos',
+  },
 };
 
 interface ProdutosPageProps {
