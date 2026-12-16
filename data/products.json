@@ -5409,5 +5409,71 @@
       "289",
       "100597"
     ]
+  },
+  {
+    "id": "prod-2746",
+    "sku": "2746",
+    "name": "Estilete Standard Retrátil 18mm com Lâmina Segmentada Irwin",
+    "slug": "estilete-standard-18mm-irwin",
+    "description": "Estilete Standard Leve 18mm Irwin (ref. 10506547) com corpo ergonômico em ABS de alta resistência, trava deslizante semiautomática e lâmina segmentada de aço carbono para cortes precisos em obra, acabamento e uso geral.",
+    "price": 10,
+    "unit": "UN",
+    "departmentId": "ferramentas",
+    "departmentName": "Ferramentas e Equipamentos",
+    "category": "Ferramentas Manuais de Obra",
+    "brand": "Irwin",
+    "inStock": true,
+    "stockBadge": "Pronta Entrega",
+    "featured": true,
+    "images": [
+      "/images/produtos/estilete-standard-18mm-irwin.webp",
+      "/images/produtos/estilete-standard-18mm-irwin-2.webp",
+      "/images/produtos/estilete-standard-18mm-irwin-3.webp"
+    ],
+    "technicalSpecs": {
+      "Marca": "Irwin",
+      "Referência do Fabricante": "10506547 (Linha Standard Leve)",
+      "Largura da Lâmina": "18 mm (11/16\")",
+      "Tipo de Lâmina": "Segmentada (Snap-Off) em aço carbono especial",
+      "Material do Corpo": "Plástico ABS leve de alta resistência com design anatômico",
+      "Sistema de Trava": "Botão deslizante semiautomático com múltiplos estágios de travamento",
+      "Troca de Lâmina": "Acesso traseiro prático sem necessidade de ferramentas",
+      "Comprimento Total": "Aprox. 166 mm (16,6 cm)",
+      "Peso Aproximado": "38 g",
+      "NCM": "82119390",
+      "Código ERP": "19.00.00179"
+    },
+    "applications": [
+      "Cortes precisos em placas de drywall (gesso acartonado), papelão, plásticos e embalagens de obra",
+      "Acabamentos em pisos vinílicos, borrachas, lonas, fitas adesivas e mantas leves",
+      "Corte de materiais em carpintaria leve, eletricidade, artesanato e escritório",
+      "Abertura prática e rápida de sacos de cimento, argamassa e rejunte no canteiro de obras"
+    ],
+    "warranty": "Garantia legal de 90 dias contra defeitos de fabricação (Irwin)",
+    "relatedSkus": [
+      "100472",
+      "2291",
+      "100534"
+    ],
+    "variations": [],
+    "detailedDescription": "O Estilete Standard Retrátil 18mm Irwin (ref. 10506547) foi projetado para entregar cortes limpos, rápidos e seguros tanto no dia a dia da construção civil quanto em oficinas, instalações e uso geral.\n\nConstruído com corpo em plástico ABS leve e resistente de formato anatômico, proporciona empunhadura firme e reduz a fadiga em trabalhos contínuos ou em altura. O acionamento conta com botão deslizante semiautomático e cremalheira dentada de múltiplos estágios, permitindo ajustar o comprimento exposto da lâmina de 18 mm com travamento seguro para evitar recuos durante o corte.\n\nA lâmina segmentada (tipo Snap-Off) em aço carbono especial permite renovar o fio de corte em segundos: basta quebrar a ponta gasta com segurança utilizando a tampa traseira amarela destacável (ou um alicate) para ter uma nova ponta afiada imediatamente. A substituição da lâmina inteira também é feita pela extremidade traseira sem necessidade de chaves ou ferramentas adicionais.",
+    "faq": [
+      {
+        "question": "Qual lâmina de reposição serve neste estilete Irwin?",
+        "answer": "Ele utiliza lâminas segmentadas (quebráveis) padrão universal de 18 mm de largura (como lâminas Irwin de 18 mm ou lâminas padrão 18 mm disponíveis na loja)."
+      },
+      {
+        "question": "Como quebrar a ponta da lâmina gasta com segurança?",
+        "answer": "Retire a tampa amarela na extremidade traseira do cabo, encaixe a fenda da tampa sobre o último segmento da lâmina (na linha de vinco) e dobre com firmeza apontando para baixo e longe do rosto, descartando a ponta em local seguro."
+      },
+      {
+        "question": "Preciso de chave de fenda para trocar a lâmina quando ela acabar?",
+        "answer": "Não. Basta puxar a tampa traseira amarela, deslizar o botão para trás para retirar o carrinho com a lâmina usada, encaixar a nova lâmina de 18 mm no pino do deslizador e recolocar o conjunto no trilho."
+      },
+      {
+        "question": "Ele serve para cortar drywall, papelão grosso e pisos vinílicos?",
+        "answer": "Sim! A largura de 18 mm confere boa rigidez para cortes em drywall (gesso acartonado), papelão, embalagens, fitas, lonas, borrachas e mantas leves. Para materiais mais rígidos, mantenha apenas 1 ou 2 segmentos expostos para maior firmeza e segurança."
+      }
+    ]
   }
 ]
