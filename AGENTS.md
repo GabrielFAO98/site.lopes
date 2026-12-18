@@ -59,12 +59,12 @@ Todos os produtos devem conter:
 
 1. **Construção Básica** (`construcao-basica`): Cimentos, cal, areias, britas, tijolos, blocos, ferro CA-50, treliças, arames, telhas e calços/celotes.
 2. **Pisos e Revestimentos** (`pisos-e-revestimentos`): Pisos cerâmicos, porcelanatos, argamassas colantes (AC-I, AC-II, AC-III), rejuntes e niveladores de piso.
-3. **Impermeabilizantes e Químicos** (`quimicos-e-adesivos`): Vedacit, Bianco, selantes PU 40, adesivos MS Fixa Tudo, silicones, espumas expansivas e massas plásticas.
+3. **Químicos e Adesivos** (`quimicos-e-adesivos`): Vedacit, Bianco, selantes PU 40, adesivos MS Fixa Tudo, silicones, espumas expansivas e massas plásticas.
 4. **Pintura e Acessórios** (`pintura`): Tintas látex e acrílicas, tintas spray, solventes e thinners, fitas crepe automotivas e de proteção, trinchas e pincéis, corantes.
-5. **Tubos e Conexões** (`hidraulica`): Conexões soldáveis de água e esgoto, tubos, ralos, grelhas de alumínio, sifões, engates flexíveis e caixas Sabesp.
+5. **Hidráulica** (`hidraulica`): Conexões soldáveis de água e esgoto, tubos, ralos, grelhas de alumínio, sifões, engates flexíveis e caixas Sabesp.
 6. **Elétrica e Iluminação** (`eletrica`): Cabos flexíveis, módulos de tomada e interruptores, disjuntores, conduítes e lâmpadas LED.
 7. **Banheiro e Cozinha** (`banheiro-e-cozinha`): Bacias sanitárias, assentos sanitários soft, pias de granito, gabinetes de aço para pia, torneiras de pia e bancada, válvulas inox e chuveiros elétricos.
-8. **Ferramentas e Equipamentos** (`ferramentas`): Pás de bico, carriolas/carrinhos de mão, trenas métricas, chaves combinadas, discos de corte, espátulas, aplicadores de silicone e blocos de espuma.
-9. **Ferragens e Segurança** (`ferragens`): Fechaduras de banheiro e externas, pregos com cabeça, mãos francesas/cantoneiras, parafusos, buchas e dobradiças.
-10. **Jardim e Área Externa** (`jardim-e-utilidades`): Mangueiras de jardim, engates rápidos, esguichos, desengripantes e lubrificantes multiuso.
+8. **Ferramentas e Equipamentos** (`ferramentas`): Pás de bico, carriolas/carrinhos de mão, trenas métricas, chaves combinadas, discos de corte, espátulas e aplicadores de silicone.
+9. **Ferragens** (`ferragens`): Fechaduras de banheiro e externas, pregos com cabeça, mãos francesas/cantoneiras, parafusos, buchas e dobradiças.
+10. **Utilidades e Manutenção** (`jardim-e-utilidades`): Mangueiras de jardim, engates rápidos, esguichos, desengripantes, graxas e lubrificantes multiuso.
 
