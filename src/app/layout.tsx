@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { QuoteProvider } from '@/components/QuoteContext';
 import { QuoteDrawer } from '@/components/QuoteDrawer';
 import { WhatsAppFloatingButton } from '@/components/WhatsAppFloatingButton';
+import { Analytics } from '@vercel/analytics/next';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -143,6 +144,7 @@ export default function RootLayout({
           <WhatsAppFloatingButton />
         </QuoteProvider>
         <GoogleAnalytics />
+        <Analytics />
       </body>
     </html>
   );
