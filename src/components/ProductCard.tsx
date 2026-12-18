@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Plus, Check } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { Product } from '@/types';
-import { formatCurrency, getProductWhatsAppUrl } from '@/lib/whatsapp';
+import { formatCurrency, getProductPriceRange, getProductWhatsAppUrl } from '@/lib/whatsapp';
 import { useQuote } from './QuoteContext';
 
 interface ProductCardProps {
@@ -19,6 +19,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const whatsappUrl = getProductWhatsAppUrl(product);
   const hasVariations = Boolean(product.variations && product.variations.length > 0);
+  const priceRange = getProductPriceRange(product);
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 hover:border-lopes-blue-300 hover:shadow-md transition-all duration-200 flex flex-col h-full overflow-hidden group">
@@ -92,9 +93,15 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="pt-2 border-t border-slate-100 mt-auto">
           {/* Preço e Unidade - Altura confortável sem corte de texto */}
           <div className="min-h-[44px] sm:min-h-[46px] flex flex-col justify-center mb-2 sm:mb-2.5">
-            <span className="text-base sm:text-lg font-extrabold text-lopes-blue-700 tracking-tight leading-tight font-display">
-              {product.price !== null ? formatCurrency(product.price) : 'Sob Consulta'}
-            </span>
+            {priceRange.hasRange && priceRange.min !== null && priceRange.max !== null ? (
+              <span className="text-[13px] sm:text-[15px] lg:text-base font-extrabold text-lopes-blue-700 tracking-tight leading-tight font-display">
+                {formatCurrency(priceRange.min)} - {formatCurrency(priceRange.max)}
+              </span>
+            ) : (
+              <span className="text-base sm:text-lg font-extrabold text-lopes-blue-700 tracking-tight leading-tight font-display">
+                {priceRange.min !== null ? formatCurrency(priceRange.min) : 'Sob Consulta'}
+              </span>
+            )}
             <span className="text-[11px] sm:text-xs text-slate-500 font-medium truncate leading-normal">
               / {product.unit}
             </span>

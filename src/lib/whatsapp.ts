@@ -22,6 +22,29 @@ export function formatCurrency(value: number | null | undefined): string {
 }
 
 /**
+ * Calcula a faixa de preços (mínimo e máximo) considerando variações do produto
+ */
+export function getProductPriceRange(product: Product): {
+  min: number | null;
+  max: number | null;
+  hasRange: boolean;
+} {
+  if (product.variations && product.variations.length > 0) {
+    const prices = product.variations
+      .map((v) => (v.price !== undefined && v.price !== null ? v.price : product.price))
+      .filter((p): p is number => p !== null && p !== undefined);
+
+    if (prices.length > 0) {
+      const min = Math.min(...prices);
+      const max = Math.max(...prices);
+      return { min, max, hasRange: min !== max };
+    }
+  }
+
+  return { min: product.price, max: product.price, hasRange: false };
+}
+
+/**
  * Formata moeda com espaço comum (evita NBSP \u00A0 que pode falhar em alguns clientes WhatsApp)
  */
 function formatWhatsAppCurrency(value: number | null | undefined): string {

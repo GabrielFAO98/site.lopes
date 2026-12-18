@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Plus, Check, ClipboardList, Minus } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { Product, ProductVariation } from '@/types';
-import { getProductWhatsAppUrl, formatCurrency } from '@/lib/whatsapp';
+import { getProductWhatsAppUrl, formatCurrency, getProductPriceRange } from '@/lib/whatsapp';
 import { useQuote, getQuoteItemKey } from '@/components/QuoteContext';
 import { useProductView } from './ProductViewContext';
 
@@ -72,6 +72,7 @@ export function ProductActions({ product }: ProductActionsProps) {
   const activePrice = (selectedVariation && selectedVariation.price !== undefined && selectedVariation.price !== null)
     ? selectedVariation.price
     : product.price;
+  const priceRange = getProductPriceRange(product);
 
   const activeSku = selectedVariation ? selectedVariation.sku : product.sku;
 
@@ -93,6 +94,15 @@ export function ProductActions({ product }: ProductActionsProps) {
           </span>
           <span className="text-sm font-semibold text-slate-500">/ {product.unit}</span>
         </div>
+        {priceRange.hasRange && priceRange.min !== null && priceRange.max !== null && (
+          <p className="text-xs text-slate-500 mt-1.5">
+            Opções de{' '}
+            <strong className="text-slate-700 font-semibold">
+              {formatCurrency(priceRange.min)} - {formatCurrency(priceRange.max)}
+            </strong>{' '}
+            conforme {(product.variationType || 'opção').toLowerCase()}
+          </p>
+        )}
       </div>
 
       {/* Seletor de Variações / Atributos */}
