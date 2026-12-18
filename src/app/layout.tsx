@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { QuoteProvider } from '@/components/QuoteContext';
 import { QuoteDrawer } from '@/components/QuoteDrawer';
 import { WhatsAppFloatingButton } from '@/components/WhatsAppFloatingButton';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -141,6 +142,7 @@ export default function RootLayout({
           <QuoteDrawer />
           <WhatsAppFloatingButton />
         </QuoteProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   );
